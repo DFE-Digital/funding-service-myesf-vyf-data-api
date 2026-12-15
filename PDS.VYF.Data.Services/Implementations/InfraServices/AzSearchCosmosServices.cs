@@ -101,7 +101,7 @@ ORDER BY c._ts
                 where IS_NULL(fl['value']) = false) fundingLines
         , array(select fl.templateLineId, fl['value']
                 from fl in c.fundingValue.fundingLines
-                where IS_NULL(fl['value']) = false and fl.templateLineId in (1, 718, 297, 298, 299, 300)) fundingLinesForSummary
+                where IS_NULL(fl['value']) = false and fl.templateLineId in (1, 718, 297, 298, 299, 300,758)) fundingLinesForSummary
         , array(select cal.templateCalculationId, cal['value']
                 from cal in c.fundingValue.calculations
                 WHERE IS_NULL(cal['value']) = false) calculations
