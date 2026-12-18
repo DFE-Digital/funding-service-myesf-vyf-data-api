@@ -59,6 +59,9 @@
       "type": "bool",
       "defaultValue": true
     },
+    "azureSearchQueryKey": {
+      "type": "string"
+    },
     "fundingCosmosCollectionRUs": {
       "type": "int",
       "defaultValue": 400
@@ -289,7 +292,7 @@
               },
               {
                 "name": "Repositories:AzureSearch:QueryKey",
-                "value": "[concat('@Microsoft.KeyVault(VaultName=', parameters('sharedKeyVaultName'), ';SecretName=VyfAzureSearchQueryKey)')]"
+                "value": "[parameters('azureSearchQueryKey')]"
               },
               {
                 "name": "Repositories:CosmosDb:ConnectionString",
