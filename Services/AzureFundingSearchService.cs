@@ -1,4 +1,5 @@
 ﻿using Azure;
+using Azure.Core;
 using Azure.Search.Documents;
 using Azure.Search.Documents.Models;
 using Microsoft.Extensions.Logging;
@@ -103,7 +104,8 @@ namespace PDS.ViewYourFunding.Data.Services
         /// <returns>A response object containing the list of matching funding providers.</returns>
         public async Task<ISearchResult<IProviderFundingSearchDocument>> SearchLatestProviderFunding(FundingStreamParameters[] fundingStreamParameters, string searchTerm, bool waitForIndexBuild)
         {
-            _logger?.LogInformation($"{nameof(SearchLatestProviderFunding)} for {JsonConvert.SerializeObject(fundingStreamParameters)}");
+            var streams = fundingStreamParameters ?? Array.Empty<FundingStreamParameters>();
+            _logger?.LogInformation($"{nameof(SearchLatestProviderFunding)} -  FundingStreamCount={streams.Length}, PeriodCodeCount={streams.Sum(stream => stream?.PeriodCodes?.Length ?? 0)}, FilterCount={streams.Sum(stream => stream?.Filters?.Length ?? 0)}");
 
             await SetupIndexesIfRequired<AzureProviderFundingSearchDocument>(waitForIndexBuild, false);
             var searchQueryClient = _searchAliasClientManager.GetSearchAliasClient<AzureProviderFundingSearchDocument>(GetClassHash(false));
@@ -143,7 +145,7 @@ namespace PDS.ViewYourFunding.Data.Services
 
                         var searchOptions = GetSearchOptions(fundingStreamParameters, true, ukprns);
 
-                        _logger?.LogInformation($"Retrieving data with search options as {JsonConvert.SerializeObject(searchOptions)}");
+                        _logger?.LogInformation($"Retrieving data with search options: Size={searchOptions.Size}, QueryType={searchOptions.QueryType}, IncludeTotalCount={searchOptions.IncludeTotalCount}, OrderByCount={searchOptions.OrderBy.Count}, FilterLength={searchOptions.Filter?.Length ?? 0}, FundingStreamCount={fundingStreamParameters?.Length ?? 0}, UkprnCount={ukprns?.Count ?? 0}");
 
                         azureSearchResult = await GetFirstResultSet(null, cleanSearchTerm, searchQueryClient, searchOptions);
                         var filteredResults = await GetFilteredDocuments(azureSearchResult, null, cleanSearchTerm, searchQueryClient, searchOptions);
@@ -546,8 +548,9 @@ namespace PDS.ViewYourFunding.Data.Services
             const int MAX_CONCURRENT_TASKS = 5;
             const int DELAY_MS = 500;
             var retrievedAllData = true;
+            var streams = fundingStreamParameters ?? Array.Empty<FundingStreamParameters>();
 
-            _logger?.LogInformation($"{nameof(SearchDocs)} for {JsonConvert.SerializeObject(fundingStreamParameters)}");
+            _logger?.LogInformation($"{nameof(SearchDocs)}: FundingStreamCount={streams.Length}, PeriodCodeCount={streams.Sum(stream => stream?.PeriodCodes?.Length ?? 0)}, FilterCount={streams.Sum(stream => stream?.Filters?.Length ?? 0)}, BatchCount={batchCount}, ResultsPerPage={resultsPerPage}, HasSearchTerm={!string.IsNullOrWhiteSpace(cleanSearchTerm)}");
 
             for (var idx = 1; idx < batchCount; idx++)
             {

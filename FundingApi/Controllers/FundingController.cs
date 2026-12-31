@@ -91,7 +91,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
         [HttpPost("SearchLatestProviderFunding")]
         public async Task<IFundingApiSearchProviderFundingResponse> SearchLatestProviderFunding(FundingApiSearchRequest request)
         {
-            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchLatestProviderFunding)} - Search Term = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchLatestProviderFunding)} - Search Term ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
 
             var fundingStreamParameters = GetFundingStreamParameters(request);
 
@@ -100,7 +100,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
                 request?.SearchTerm,
                 request?.WaitForIndexBuild ?? false);
 
-            _loggerService.LogInformation($"Funding API completed {nameof(SearchLatestProviderFunding)} -  Search request = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API completed for {nameof(SearchLatestProviderFunding)} - Search request ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
 
             return GetSearchProviderFundingResponse(searchResult, request?.BypassGrouping ?? false);
         }
@@ -113,7 +113,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
         [HttpPost("SearchProviderFunding")]
         public async Task<IFundingApiSearchProviderFundingResponse> SearchProviderFunding(FundingApiSearchRequest request)
         {
-            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchProviderFunding)} - Search Term = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchLatestProviderFunding)} - Search Term ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
 
             var fundingStreamParameters = GetFundingStreamParameters(request);
 
@@ -122,7 +122,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
                 request?.SearchTerm,
                 request?.WaitForIndexBuild ?? false);
 
-            _loggerService.LogInformation($"Funding API completed {nameof(SearchProviderFunding)} -  Search request = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API completed for {nameof(SearchLatestProviderFunding)} - Search request ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
 
             return GetSearchProviderFundingResponse(searchResult, request?.BypassGrouping ?? false);
         }
@@ -136,7 +136,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
         [HttpPost("SearchFunding")]
         public async Task<IFundingApiSearchFundingResponse> SearchFunding(FundingApiSearchRequest request)
         {
-            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchFunding)} - Search request = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API initiated for {nameof(SearchLatestProviderFunding)} - Search Term ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
             var fundingStreamParameters = GetFundingStreamParameters(request);
 
             var searchResult = await _fundingSearchService.SearchFunding(
@@ -149,7 +149,7 @@ namespace PDS.ViewYourFunding.Data.API.Controllers
                 GroupFunding(searchResult);
             }
 
-            _loggerService.LogInformation($"Funding API completed {nameof(SearchFunding)} -  Search request = {JsonConvert.SerializeObject(request ?? new FundingApiSearchRequest())}");
+            _loggerService.LogInformation($"Funding API completed for {nameof(SearchLatestProviderFunding)} - Search request ={!string.IsNullOrWhiteSpace(request?.SearchTerm)} , FundingStreamCount={request?.FundingStreams?.Length ?? 0}, WaitForIndexBuild={request?.WaitForIndexBuild ?? false}, BypassGrouping={request?.BypassGrouping ?? false}");
 
             return GetSearchFundingResponse(searchResult);
         }
